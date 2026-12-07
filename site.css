@@ -55,6 +55,8 @@ body::before {
   user-select: none;
 }
 .claudius-follower.tracking { inset: 0 auto auto 0 }
+/* A tap may land on an opaque photo or card. Keep Claudius visible at that spot. */
+.claudius-follower.tap-target { z-index: 1 }
 .claudius-heading, .claudius-sprite { width: 100%; height: 100% }
 .claudius-heading { transform: rotate(180deg); transform-origin: center }
 .claudius-sprite {

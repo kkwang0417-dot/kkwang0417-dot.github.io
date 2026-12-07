@@ -2,13 +2,18 @@
   const mascot = document.querySelector('.claudius-follower');
   const body = mascot.querySelector('.claudius-heading');
   const sprite = mascot.querySelector('.claudius-sprite');
-  const canWalk = matchMedia('(any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference)');
+  const allowsMotion = matchMedia('(prefers-reduced-motion: no-preference)');
+  const hasMouse = matchMedia('(any-hover: hover) and (any-pointer: fine)');
 
   // The atlas starts with a resting pose, followed by one 24-frame walking cycle.
   const cycleFrames = 24;
   const strideInBodyLengths = 0.22;
   const margin = 6;
-  let width, height, x, y, mouseX, mouseY, goalX, goalY;
+  const tapSlop = 10;
+  const tapMaxTime = 550;
+  let width, height, x, y, pointerX, pointerY, goalX, goalY;
+  let inputType;
+  let tap = null;
   let heading = Math.PI;
   let turnSpeed = 0;
   let speed = 0;
@@ -34,11 +39,12 @@
   function park() {
     cancelAnimationFrame(frame);
     frame = 0;
-    mouseX = mouseY = undefined;
+    pointerX = pointerY = inputType = undefined;
+    tap = null;
     heading = Math.PI;
     turnSpeed = speed = phase = 0;
     showPose(0);
-    mascot.classList.remove('tracking');
+    mascot.classList.remove('tracking', 'tap-target');
     mascot.style.removeProperty('transform');
     body.style.removeProperty('transform');
   }
@@ -47,8 +53,8 @@
     const dx = goalX - x, dy = goalY - y;
     const distance = Math.hypot(dx, dy);
     const walking = distance > 0.4;
-    const ax = walking ? dx : mouseX - x;
-    const ay = walking ? dy : mouseY - y;
+    const ax = walking ? dx : pointerX - x;
+    const ay = walking ? dy : pointerY - y;
     const aim = Math.hypot(ax, ay) > 0.4 ? Math.atan2(ay, ax) : heading;
     const error = Math.atan2(Math.sin(aim - heading), Math.cos(aim - heading));
     const maxTurn = 2.65;
@@ -110,9 +116,9 @@
     frame = active ? requestAnimationFrame(animate) : 0;
   }
 
-  function follow(event) {
-    if (event.pointerType !== 'mouse' || !canWalk.matches) return;
-    if (mouseX === event.clientX && mouseY === event.clientY) return;
+  function walkTo(event) {
+    if (!allowsMotion.matches) return;
+    if (inputType === event.pointerType && pointerX === event.clientX && pointerY === event.clientY) return;
     if (!mascot.classList.contains('tracking')) {
       const rect = mascot.getBoundingClientRect();
       width = rect.width;
@@ -122,11 +128,13 @@
       paint();
       mascot.classList.add('tracking');
     }
-    mouseX = event.clientX;
-    mouseY = event.clientY;
-    const dx = mouseX - x, dy = mouseY - y;
+    inputType = event.pointerType;
+    mascot.classList.toggle('tap-target', inputType === 'touch');
+    pointerX = event.clientX;
+    pointerY = event.clientY;
+    const dx = pointerX - x, dy = pointerY - y;
     const distance = Math.hypot(dx, dy);
-    const stopShort = width / 2 + 12;
+    const stopShort = inputType === 'touch' ? 0 : width / 2 + 12;
     const run = distance ? Math.max(0, 1 - stopShort / distance) : 0;
     // Keep room for the entire rotating silhouette, including when a pointer rests at a corner.
     const radius = Math.hypot(width, height) / 2 + margin;
@@ -138,13 +146,40 @@
     }
   }
 
-  window.addEventListener('pointermove', follow, { passive: true });
+  // Observe taps without capturing the pointer or cancelling native scrolling and link activation.
+  const observe = { capture: true, passive: true };
+  const cancelTap = () => { tap = null; };
+  function withinTap(event) {
+    return tap && tap.id === event.pointerId &&
+      Math.hypot(event.clientX - tap.x, event.clientY - tap.y) <= tapSlop;
+  }
   window.addEventListener('pointerdown', event => {
-    if (event.pointerType !== 'mouse') park();
-  }, { passive: true });
-  document.documentElement.addEventListener('pointerleave', park);
+    cancelTap();
+    if (event.pointerType === 'touch' && event.isPrimary && allowsMotion.matches) {
+      tap = { id: event.pointerId, x: event.clientX, y: event.clientY, time: event.timeStamp };
+    } else if (event.pointerType === 'pen') {
+      park();
+    }
+  }, observe);
+  window.addEventListener('pointermove', event => {
+    if (event.pointerType === 'mouse' && hasMouse.matches) walkTo(event);
+    if (event.pointerType === 'touch' && !withinTap(event)) cancelTap();
+  }, observe);
+  window.addEventListener('pointerup', event => {
+    if (event.pointerType === 'touch' && withinTap(event) && event.timeStamp - tap.time <= tapMaxTime) {
+      walkTo(event);
+    }
+    cancelTap();
+  }, observe);
+  window.addEventListener('pointercancel', cancelTap, observe);
+  window.addEventListener('scroll', cancelTap, observe);
+  window.addEventListener('contextmenu', cancelTap, observe);
+  document.documentElement.addEventListener('pointerleave', event => {
+    if (event.pointerType === 'mouse' && inputType === 'mouse') park();
+  });
   document.addEventListener('visibilitychange', () => { if (document.hidden) park(); });
   window.addEventListener('resize', park);
   window.addEventListener('blur', park);
-  canWalk.addEventListener('change', park);
+  allowsMotion.addEventListener('change', park);
+  hasMouse.addEventListener('change', () => { if (inputType === 'mouse') park(); });
 })();
