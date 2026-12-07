@@ -24,7 +24,7 @@ body::before {
   content: "";
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: -2;
   pointer-events: none;
   background:
     conic-gradient(from 31deg at 79% 28%,
@@ -35,6 +35,20 @@ body::before {
       transparent 94deg),
     linear-gradient(121deg, #fffbeb, var(--paper) 48%, #f9edc9);
 }
+.claudius-follower {
+  position: fixed;
+  z-index: -1;
+  right: clamp(10px, 2vw, 32px);
+  bottom: clamp(18px, 5vh, 52px);
+  width: clamp(76px, 7.5vw, 100px);
+  pointer-events: none;
+  user-select: none;
+}
+.claudius-follower.tracking { inset: 0 auto auto 0 }
+.claudius-follower:not(.tracking) img,
+.claudius-follower.facing-left img { transform: scaleX(-1) }
+@media (hover: none) { .claudius-follower { width: 68px } }
+@media print { .claudius-follower { display: none } }
 a { color: inherit; text-decoration: none }
 button { font: inherit; cursor: pointer }
 a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #5b7df4; outline-offset: 5px }
