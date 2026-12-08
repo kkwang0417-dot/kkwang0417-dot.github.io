@@ -19,7 +19,7 @@
   color: var(--ink);
   background: var(--paper);
   font-family: var(--sans);
-  scroll-padding-top: 4.25rem;
+  scroll-padding-top: 5rem;
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
 }
@@ -80,7 +80,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 .lang:hover { text-decoration: underline }
 .masthead {
   color: var(--ink);
-  background: var(--mustard);
+  background: linear-gradient(110deg, #f7ebc2, #fcf6e5 72%, #fbf7eb);
 }
 .masthead-inner { display: flex; align-items: baseline; gap: .6rem 1.7rem; flex-wrap: wrap; padding-block: 1.65rem 1.7rem }
 .masthead h1 { font: 600 clamp(2.7rem, 3.75vw, 3.55rem)/1.16 var(--serif); letter-spacing: .075em }
@@ -88,25 +88,51 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 html:lang(en) .masthead h1 { letter-spacing: -.025em }
 html:lang(en) .masthead .roman { font: 500 1.35rem/1.3 var(--han-serif), serif; letter-spacing: .06em }
 
-.topbar { position: sticky; inset-block-start: 0; z-index: 10; background: var(--graphite); border-top: 1px solid var(--graphite); box-shadow: 0 1px 0 rgb(0 0 0 / 15%) }
-.nav { display: flex; align-items: stretch; overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-width: thin; scrollbar-color: var(--fog) var(--graphite) }
+.topbar {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 10;
+  padding-block: .5rem;
+  pointer-events: none;
+}
+.nav {
+  display: flex;
+  align-items: stretch;
+  gap: .15rem;
+  padding: .25rem;
+  border: 1px solid #d6d3c9;
+  border-radius: 1.15rem;
+  corner-shape: squircle;
+  background: linear-gradient(#f7f6f2, #efeee8);
+  box-shadow: inset 0 1px 0 #fff, 0 2px 6px rgb(60 53 37 / 7%);
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #bbb8ae transparent;
+  pointer-events: auto;
+}
 .nav a {
   display: flex;
-  flex: 0 0 auto;
+  flex: 1 0 auto;
   align-items: center;
   justify-content: center;
-  min-height: 2.85rem;
-  padding: .4rem clamp(.8rem, 1.55vw, 1.45rem);
-  border-inline-end: 1px solid #525252;
-  color: #fafafa;
+  min-height: 2.75rem;
+  padding: .35rem clamp(.8rem, 1.3vw, 1.2rem);
+  border-radius: .85rem;
+  corner-shape: squircle;
+  color: #4b4a45;
   font-size: .94rem;
   text-decoration: none;
   white-space: nowrap;
 }
-.nav a:first-child { border-inline-start: 1px solid #525252 }
-.nav a:hover { color: #fff; background-color: #494949 }
-.nav a.active, .nav a[aria-current="location"] { color: var(--ink); background: var(--mustard); font-weight: 650 }
-.nav a:focus-visible { outline-offset: -4px }
+.nav a:hover { color: var(--ink); background: #e8e6df }
+.nav a.active, .nav a[aria-current="location"] {
+  color: #493c1e;
+  background: #f3e7bb;
+  box-shadow: inset 0 0 0 1px rgb(135 105 27 / 15%);
+  font-weight: 650;
+}
+.nav a:focus-visible { outline: 2px solid #735c22; outline-offset: -3px }
 .skip:hover { color: white }
 
 .profile-layout {
@@ -211,13 +237,12 @@ html:lang(en) .motto blockquote { font-style: italic }
   .timeline p { grid-column: 2 }
 }
 @media (max-width: 40rem) {
-  :root { scroll-padding-top: 3.6rem }
   .affiliation-inner { min-height: 2.8rem; gap: .5rem }
   .affiliations { gap: .12em .5em; font-size: .88rem }
   .lang { font-size: .85rem }
   .masthead-inner { padding-block: 1.3rem; gap: .4rem 1.15rem }
-  .nav { width: 100%; padding-inline: 1.25rem }
-  .nav a { min-height: 2.65rem; padding-inline: .85rem; font-size: .9rem }
+  .nav { width: calc(100% - 1.5rem) }
+  .nav a { padding-inline: .9rem; font-size: .9rem }
   .profile-layout { grid-template-areas: "intro" "photo" "contact"; grid-template-columns: minmax(0, 1fr); gap: 1.2rem; padding-block: 1.55rem }
   .profile-photo { justify-self: start; max-width: 20rem }
   .bio { margin-top: .55rem; line-height: 1.8 }
