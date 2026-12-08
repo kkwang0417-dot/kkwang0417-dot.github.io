@@ -36,14 +36,7 @@ body::before {
   inset: 0;
   z-index: -2;
   pointer-events: none;
-  background:
-    conic-gradient(from 31deg at 79% 28%,
-      transparent 0 16deg, rgb(153 153 153 / 8%) 16deg 68deg,
-      rgb(255 255 255 / 24%) 68deg 119deg, transparent 119deg),
-    conic-gradient(from 208deg at 17% 74%,
-      rgb(255 255 255 / 28%) 0 40deg, rgb(230 184 0 / 8%) 40deg 94deg,
-      transparent 94deg),
-    linear-gradient(121deg, #fffcf1, var(--paper) 48%, #f3ead0);
+  background: linear-gradient(135deg, #fffcf2, var(--paper) 55%, #f7efd4);
 }
 .claudius-follower {
   position: fixed;
@@ -86,25 +79,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 .lang { flex: none; display: inline-flex; align-items: center; gap: .42rem; min-height: 2.75rem; padding: 0 .2rem; background: none; border: 0; color: var(--ink); font-size: .9rem }
 .lang:hover { text-decoration: underline }
 .masthead {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
   color: var(--ink);
   background: var(--mustard);
-}
-/* Carry the rounded diagonal from the palette into the name band. */
-.masthead::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  pointer-events: none;
-  width: clamp(12rem, 32vw, 32rem);
-  height: clamp(5rem, 10vw, 9.5rem);
-  top: 14%;
-  right: -5rem;
-  border-radius: 100vmax;
-  background: var(--fog);
-  transform: rotate(38deg);
 }
 .masthead-inner { display: flex; align-items: baseline; gap: .6rem 1.7rem; flex-wrap: wrap; padding-block: 1.65rem 1.7rem }
 .masthead h1 { font: 600 clamp(2.7rem, 3.75vw, 3.55rem)/1.16 var(--serif); letter-spacing: .075em }

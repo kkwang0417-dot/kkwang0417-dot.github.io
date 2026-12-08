@@ -2,16 +2,16 @@
 <title id="title">Convex elliptic paraboloid</title>
 <desc id="desc">Meridians and elliptical level curves describe a convex quadratic surface with unit Hessian determinant. Faint ellipses below show the shapes of its level sets.</desc>
 <defs>
-  <linearGradient id="exterior" x1="0" y1=".2" x2="1" y2=".72"><stop stop-color="#d9ae61"/><stop offset=".2" stop-color="#f1d798"/><stop offset=".41" stop-color="#fff1c6"/><stop offset=".6" stop-color="#edce8f"/><stop offset=".8" stop-color="#d7ac62"/><stop offset="1" stop-color="#b18143"/></linearGradient>
-  <radialGradient id="interior" cx=".27" cy=".24" r=".92"><stop stop-color="#fff7de"/><stop offset=".42" stop-color="#f8e6b6"/><stop offset=".75" stop-color="#e4c487"/><stop offset="1" stop-color="#b89156"/></radialGradient>
+  <linearGradient id="exterior" x1="0" y1=".2" x2="1" y2=".72"><stop stop-color="#a9a69a"/><stop offset=".2" stop-color="#f3d96e"/><stop offset=".41" stop-color="#fff3c1"/><stop offset=".6" stop-color="#f4db84"/><stop offset=".8" stop-color="#e6b800"/><stop offset="1" stop-color="#96958c"/></linearGradient>
+  <radialGradient id="interior" cx=".27" cy=".24" r=".92"><stop stop-color="#fff9e1"/><stop offset=".42" stop-color="#f7e394"/><stop offset=".75" stop-color="#e8c657"/><stop offset="1" stop-color="#a09e91"/></radialGradient>
   <clipPath id="opening"><ellipse cx="259" cy="69" rx="195" ry="44"/></clipPath>
 </defs>
-<rect width="520" height="254" fill="#fff8df"/>
+<rect width="520" height="254" fill="#fff9e6"/>
 <g transform="rotate(-3.7 259 130)">
-  <g fill="none" stroke="#ad762f" stroke-width=".65"><ellipse cx="259" cy="213" rx="94" ry="12.4" opacity=".43"/><ellipse cx="259" cy="213" rx="67" ry="8.8" opacity=".37"/><ellipse cx="259" cy="213" rx="37" ry="4.9" opacity=".28"/></g>
+  <g fill="none" stroke="#999999" stroke-width=".65"><ellipse cx="259" cy="213" rx="94" ry="12.4" opacity=".43"/><ellipse cx="259" cy="213" rx="67" ry="8.8" opacity=".37"/><ellipse cx="259" cy="213" rx="37" ry="4.9" opacity=".28"/></g>
   <ellipse cx="259" cy="69" rx="195" ry="44" fill="url(#interior)"/>
   <g clip-path="url(#opening)" fill="none" stroke-linecap="round">
-<g stroke="#886039" opacity=".73" stroke-width=".76">
+<g stroke="#4a4a46" opacity=".73" stroke-width=".76">
 <path d="M259 193Q356.5 193 454 69"/>
 <path d="M259 193Q351.54 196.9 444.08 85.2"/>
 <path d="M259 193Q303.65 196.9 348.3 170.9"/>
@@ -46,7 +46,7 @@
 <path d="M259 193Q341.9 181.42 424.79 45.84"/>
 <path d="M259 193Q349.92 185.05 440.83 53.11"/>
 <path d="M259 193Q354.84 188.96 450.68 60.92"/>
-</g><g stroke="#94703e" stroke-width=".69" opacity=".85">
+</g><g stroke="#575750" stroke-width=".69" opacity=".85">
 <path d="M182.62 177.88A83.85 18.92 0 1 1 335.38 177.88"/>
 <path d="M155.43 161.92A109.2 24.64 0 1 1 362.57 161.92"/>
 <path d="M133.01 145.14A130.65 29.48 0 1 1 384.99 145.14"/>
@@ -55,7 +55,7 @@
 <path d="M87.14 100.59A175.31 39.56 0 1 1 430.86 100.59"/>
 <path d="M76.41 88.19A185.83 41.93 0 1 1 441.59 88.19"/>
 <path d="M69.67 80.01A192.47 43.43 0 1 1 448.33 80.01"/>
-</g><g stroke="#bb985d" stroke-width=".44" opacity=".64">
+</g><g stroke="#87867e" stroke-width=".44" opacity=".64">
 <path d="M82.16 86.99Q73.9 77.24 65.65 66.6"/>
 <path d="M87.88 79.71Q79.89 69.63 71.9 58.65"/>
 <path d="M99.43 72.8Q91.98 62.39 84.52 51.09"/>
@@ -76,7 +76,7 @@
 </g></g>
 <path d="M67.09 76.81Q259 317 450.91 76.81A195 44 0 0 1 67.09 76.81Z" fill="url(#exterior)"/>
 <g fill="none" stroke="none" stroke-linecap="round">
-<g stroke="#796044" stroke-width=".77" opacity=".78">
+<g stroke="#4a4a46" stroke-width=".77" opacity=".78">
 <path d="M427.35 104.48Q438.68 92.04 450.01 77.86"/>
 <path d="M369.27 157.25Q407.16 130 445.06 82.17"/>
 <path d="M339.62 175.71Q388.91 149.79 438.2 86.35"/>
@@ -105,7 +105,7 @@
 <path d="M178.38 175.71Q129.09 149.79 79.8 86.35"/>
 <path d="M148.73 157.25Q110.84 130 72.94 82.17"/>
 <path d="M90.65 104.48Q79.32 92.04 67.99 77.86"/>
-</g><g stroke="#ad8348" stroke-width=".49" opacity=".72">
+</g><g stroke="#777774" stroke-width=".49" opacity=".72">
 <path d="M396.34 135.39Q422.06 112.31 447.78 80.03"/>
 <path d="M393.31 137.33Q417.58 115.18 441.86 84.28"/>
 <path d="M352.41 168.45Q365.55 160.45 378.68 149.89"/>
@@ -145,7 +145,7 @@
 <path d="M124.69 137.33Q100.42 115.18 76.14 84.28"/>
 <path d="M165.59 168.45Q152.45 160.45 139.32 149.89"/>
 <path d="M121.66 135.39Q95.94 112.31 70.22 80.03"/>
-</g><g stroke="#96703e" stroke-width=".69" opacity=".9">
+</g><g stroke="#5a584f" stroke-width=".69" opacity=".9">
 <path d="M290.52 193.66A46.8 10.56 0 0 1 227.48 193.66"/>
 <path d="M315.56 186.47A66.3 14.96 0 0 1 202.44 186.47"/>
 <path d="M337.52 176.8A85.8 19.36 0 0 1 180.48 176.8"/>
@@ -157,11 +157,11 @@
 <path d="M433.24 97.9A177.65 40.08 0 0 1 84.76 97.9"/>
 <path d="M443.37 86.05A187.59 42.33 0 0 1 74.63 86.05"/>
 <path d="M448.92 79.27A193.05 43.56 0 0 1 69.08 79.27"/>
-</g><g stroke="#fff1c8" stroke-width=".60" opacity=".75">
+</g><g stroke="#fff9df" stroke-width=".60" opacity=".75">
 <path d="M316.01 186.3A66.69 15.05 0 0 1 201.99 186.3"/>
 <path d="M357.83 165.05A104.72 23.63 0 0 1 160.17 165.05"/>
 <path d="M392.45 138.83A137.86 31.11 0 0 1 125.55 138.83"/>
 <path d="M421.5 110.79A166.14 37.49 0 0 1 96.5 110.79"/>
 <path d="M443.97 85.33A188.17 42.46 0 0 1 74.03 85.33"/>
 </g></g>
-<path d="M67.09 76.81Q259 317 450.91 76.81" fill="none" stroke="#76522f" stroke-width=".95"/><ellipse cx="259" cy="69" rx="195" ry="44" fill="none" stroke="#765331" stroke-width="1.25"/><path d="M64.12 67.46A195 44 0 0 1 442.18 53.91" fill="none" stroke="#fff2bd" stroke-width=".58"/></g></svg>
+<path d="M67.09 76.81Q259 317 450.91 76.81" fill="none" stroke="#303030" stroke-width=".95"/><ellipse cx="259" cy="69" rx="195" ry="44" fill="none" stroke="#41413f" stroke-width="1.25"/><path d="M64.12 67.46A195 44 0 0 1 442.18 53.91" fill="none" stroke="#fff6d2" stroke-width=".58"/></g></svg>
