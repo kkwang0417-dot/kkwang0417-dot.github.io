@@ -217,6 +217,27 @@ html[lang=en] .motto blockquote {font-family:var(--latin-serif), serif;font-styl
 @media(max-width:690px){.life-photos{grid-template-columns:minmax(0,1fr);max-width:460px;gap:20px}.life-photos .claudius-photo{width:min(100%,360px)}.motto{gap:10px}}
 @media(max-width:390px){html[lang=en] .nav a{font-size:.77rem}html[lang=en] .nav{gap:6px}}
 
+.publication {
+  display: grid;
+  grid-template-columns: minmax(9rem, 19%) minmax(0, 1fr);
+  gap: 20px;
+  padding-block: 22px;
+  border-block: 1px solid var(--line);
+}
+.publication-meta { display: flex; flex-direction: column; gap: 6px; align-items: baseline }
+.publication-meta span { color: var(--blue); font-weight: 600 }
+.publication-meta time { color: var(--muted); font-size: .88rem }
+.publication h3 { max-width: 62ch; font: 600 clamp(1.2rem, 1.8vw, 1.55rem)/1.35 var(--latin-serif), serif }
+.publication p, .in-preparation { color: var(--soft); line-height: 1.75 }
+.publication p { margin-top: 8px }
+.publication-links { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 10px }
+.publication-links a { color: var(--blue); text-decoration: underline; text-underline-offset: .2em; line-height: 1.7 }
+.in-preparation { margin-top: 16px }
+@media (max-width: 690px) {
+  .publication { grid-template-columns: 1fr; gap: 10px; padding-block: 16px }
+  .publication-meta { flex-direction: row; flex-wrap: wrap; gap: 6px 14px }
+}
+
 .teaching-list { margin: 0 }
 .teaching-list > div {
   display: grid;
