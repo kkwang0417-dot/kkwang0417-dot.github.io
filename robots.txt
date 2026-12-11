@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kkwang0417-dot.github.io/sitemap.xml

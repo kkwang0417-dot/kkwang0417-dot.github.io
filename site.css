@@ -171,6 +171,7 @@ html:lang(en) .bio { line-height: 1.65; max-width: 64ch }
 .section { border-top: 1px solid var(--line); padding-block: 1.75rem 2rem }
 .section-heading { margin-bottom: 1rem }
 .publication { display: grid; grid-template-columns: minmax(8.5rem, 16%) minmax(0, 1fr); align-items: start; gap: .85rem 1.75rem }
+.publication + .publication { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--rule) }
 .publication-meta { display: flex; flex-direction: column; align-items: baseline; gap: .2rem; color: var(--muted); font-size: .9rem }
 .publication-meta span { color: var(--graphite); font-weight: 600; border-bottom: 2px solid var(--mustard) }
 .publication h3 { max-width: 66ch; font: 600 clamp(1.18rem, 1.1rem + .3vw, 1.38rem)/1.36 var(--latin-serif), serif }
